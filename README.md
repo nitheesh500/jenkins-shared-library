@@ -1,9 +1,5 @@
 # 🧠 Jenkins Shared Library — Learn From 0️⃣ to 🔥 Hero
 
-This README is written for beginners — no assumptions, no confusion, no shortcuts.
-Read it once → You will understand Shared Libraries completely.
-
----
 
 ## ❓ What Problem Are We Solving?
 Companies have multiple Jenkins pipelines repeating same logic:
@@ -47,6 +43,12 @@ jenkins-shared-library/
  ├── src/
  └── resources/
 ```
+
+vars      → simple reusable pipeline functions
+src       → advanced Groovy classes (enterprise style)
+resources → supporting files like yaml/json/scripts
+
+
 
 👉 Focus mainly on **vars/** for now.
 
@@ -149,14 +151,114 @@ Special method inside vars files. Jenkins automatically executes call() when you
 
 ---
 
-## 🎯 Summary
-You now understand:
-✔ Why Shared Library exists
-✔ Who uses it
-✔ Folder structure
-✔ What vars does
-✔ What call() is
-✔ Full working example
-✔ Interview ready explanation
+# ✔ What is src/?
 
-Cake walk 🍰
+* This folder is used to store Groovy classes (proper code like Java packages).
+It is useful when:
+
+Project becomes big
+
+Code gets complex
+
+You want professional structure
+
+You want reusable helper classes
+
+You want OOP style CI/CD framework
+
+This behaves just like Java package structure.
+
+📌 Example Structure
+
+    src/
+    └── com/company/utils/Helper.groovy
+
+📌 Example Code
+
+src/com/company/utils/Helper.groovy
+
+    package com.company.utils
+
+    class Helper {
+
+        static def printInfo(message) {
+            println "INFO: ${message}"
+        }
+
+        static def printWarning(message) {
+            println "WARNING: ${message}"
+        }
+    }
+
+📌 How to Use in Jenkinsfile
+    @Library('jenkins-shared-library') _
+
+    import com.company.utils.Helper
+
+    pipeline {
+      agent any
+
+      stages {
+        stage("Demo") {
+          steps {
+            script {
+              Helper.printInfo("Build started")
+              Helper.printWarning("This is just a simulation")
+            }
+          }
+        }
+      }
+    }
+
+Real company usage examples:
+
+    Parsing JSON
+
+    Building dynamic deployment file content
+
+    Complex validations
+
+    Standard logging framework
+
+    Security utilities
+
+    Formatting stages
+
+    Custom Jenkins DSL logic
+
+✔ What is resources/?
+
+This folder is used to store non-code files, such as:
+
+    YAML
+
+    JSON
+
+    Shell scripts
+
+    Configuration files
+
+    Kubernetes manifests
+
+    Terraform variables
+
+    Helm templates
+
+These files can be loaded dynamically during pipeline execution.
+
+📌 Example Structure
+resources/
+ ├── k8s/deployment.yaml
+ ├── json/app-config.json
+ └── scripts/setup.sh
+
+📌 How to Load Resource File
+
+We use:
+
+    libraryResource('path/file')
+
+📌 Example: Load YAML
+
+    def yamlContent = libraryResource('k8s/deployment.yaml')
+    echo yamlContent

@@ -54,11 +54,22 @@ echo-sharedlib-enterprise
 ------------------------------------------------------------
 In Jenkins Shared Library:
 
+If a vars file has call(), 
+then filename becomes a function.
 File Name  = Function Name
 call()     = Function Body
 
 So:
 vars/buildStage.groovy  → buildStage() usable in Jenkinsfile
+
+❓ What if we DO NOT use call() ?
+
+Then Jenkins cannot automatically map filename to function. 
+
+      buildStage()
+Instead, you must call method explicitly.
+
+      buildStage.customBuild("app1")
 
 ------------------------------------------------------------
 ⚙ Step 1 — Configure Shared Library in Jenkins
@@ -75,7 +86,7 @@ Library Name:
 jenkins-shared-library
 
 Default Version:
-master
+main
 
 Retrieval Method:
 Modern SCM
@@ -91,7 +102,7 @@ Save ✔
 ------------------------------------------------------------
 ⚙ Step 2 — Jenkinsfile Uses Shared Library
 ------------------------------------------------------------
-demo-application/Jenkinsfile already imports shared library.
+      /Jenkinsfile already imports shared library.
 
 It simply calls reusable stages instead of writing big logic.
 
@@ -134,13 +145,3 @@ testStage() and deployStage(). This standardizes pipelines across teams,
 reduces duplication, improves maintainability and makes it easy to update
 pipeline behavior in one place instead of 40+ pipelines."
 
-------------------------------------------------------------
-🎉 Done
-------------------------------------------------------------
-You now have:
-✔ Real-time shared library example
-✔ Echo-only safe execution
-✔ Multibranch capable behavior
-✔ Detailed learning README
-
-Enjoy 🎉
