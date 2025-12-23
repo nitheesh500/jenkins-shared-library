@@ -1,0 +1,1 @@
+Shared Library used for reusable pipeline echo stages.

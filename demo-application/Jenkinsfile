@@ -1,0 +1,39 @@
+@Library('jenkins-shared-library') _
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Start') {
+            steps {
+                echo "=== Pipeline Started ==="
+                echo "Branch detected: ${env.BRANCH_NAME}"
+            }
+        }
+
+        stage('Build Stage (Shared Library)') {
+            steps {
+                buildStage(env.BRANCH_NAME)
+            }
+        }
+
+        stage('Test Stage (Shared Library)') {
+            steps {
+                testStage(env.BRANCH_NAME)
+            }
+        }
+
+        stage('Deploy Stage (Shared Library)') {
+            steps {
+                deployStage(env.BRANCH_NAME)
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "=== Pipeline Finished for branch: ${env.BRANCH_NAME} ==="
+        }
+    }
+}
